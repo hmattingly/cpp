@@ -56,7 +56,7 @@ double g_c { 9.2 };                   // external linkage
 // ------- User-Defined Functions -------
   // Function format:
   // [return data type] [function name]([input 1 type and name], ..., [input n type and name]) {[function definition]}
-int variablePractice()  // internal linkage
+int variablePractice()  // external linkage
 {
     // 6 types of initialization
     int a;            // default initialization (no initializer), variable assigned garbage value.. typically avoid
@@ -138,11 +138,11 @@ void dataTypes()
       // use the "unsigned" keyword to make an integer unsigned (generally discourged due to possible overflow)
       // when comparing unsigned numbers to signed, the result is always unsigned
     unsigned short q { 1 };
-    unsigned int r = -1;         // overflow -> undefined behavior
-    std::int16_t s { 2 };        // forces an unsigned 16 bit (2 byte) integral type
+    unsigned int r = -1;         // overflow -> wraps to 2^n
+    std::uint16_t s { 2 };        // forces an unsigned 16 bit (2 byte) integral type
  
-    std::int_fast16_t t { 3 };   // assigns fastest unsigned integral type that's at least 16 bits. Fastest = processed most quickly. Not recommended
-    std::int_least16_t u { 4 };  // assigns smallest unsigned integral type with a width of at least 16 bits. Not recommended
+    std::uint_fast16_t t { 3 };   // assigns fastest unsigned integral type that's at least 16 bits. Fastest = processed most quickly. Not recommended
+    std::uint_least16_t u { 4 };  // assigns smallest unsigned integral type with a width of at least 16 bits. Not recommended
  
     unsigned long v { 5ul };     // converts the literal 5 to unsigned long
     unsigned long long w { 6ull };// converts the literal 6 to unsigned long long
@@ -177,7 +177,7 @@ void dataTypes()
    
     // use static_cast to explitly convert one type to another. static_cast<new type>(expression)
     int kk { static_cast<int>(a) };
-    float ll { static_cast<float>( 2 / 3) };
+    float ll { static_cast<float>(2) / static_cast<float>(3) };
  
     // c++ supports a variety of literals
       // use std::dec, std::hex to force decimal or hex output

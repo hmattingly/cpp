@@ -206,7 +206,7 @@ void arrayPractice()
 	  // however, you can assign values to individual elements of the array
 	// when a c-style array is used in an expression, it implicitly converts to a pointer to the first element address
 	  // this is called array decay (or just decay) because you lose the length information
-	  // you cannot pass a c-style array by reference, but you don't need to since it will always decay into a pointer
+	  // you can pass a c-style array by reference, which preserves its length and avoids array decay
 	auto ptr{ f }; 	// evaluation causes arr to decay, type deduction should deduce type int*
     std::cout << (typeid(ptr) == typeid(int*)) << '\n'; // prints true 
     std::cout << (&f[0] == ptr) << '\n';  				// prints true

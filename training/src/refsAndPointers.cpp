@@ -119,7 +119,7 @@ void pointerPractice() {
 	const int* const i { &e };     // i is a constant pointer to the constant variable e. now h = &z is invalid and *h = 6 is invalid
 	
 	addOneAddressOptArg();         // function does nothing
-	addOneAddressOptArg(b);        // now a = 8
+	addOneAddressOptArg(b);        // now z = 7
 	passByAddressAndReference(b);  // now b is a null pointer
 
 	if (b)

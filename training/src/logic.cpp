@@ -26,7 +26,7 @@ bool logicPractice()
         std::cout << "z is 4\n";
         [[fallthrough]];    // optional but tells the compiler that fallthrough is intentional
     default:                // default works like an else statement and is optional
-        double a { 2.0 };  // you can only initialize variables in the last case
+        double a { 2.0 };   // you can only initialize variables in the last case (or any case if you wrap the case in braces {})
         std::cout << "z is neither 0 nor 4\n";
         break;
     }

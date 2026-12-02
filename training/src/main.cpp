@@ -16,7 +16,7 @@
 #include "structs.hh"
 #include "Classes.hh"
 #include "containers.hh"
-#include "memory.h"
+#include "memory.hh"
 #include <cstdlib>   // for exit and abort
 #include <iostream>  // for cin and cout
 

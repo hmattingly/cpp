@@ -18,7 +18,7 @@ using namespace std::literals::string_literals;
 // Classes
 class Employee
 {
-// class members are private by default, meaning they can only be accessed by their own data members
+// class members are private by default, meaning they can only be accessed by their own member functions and friends
   // this is literally the only difference between classes and structs
   // best practice is class members should only be private or protected data members but can and should have public member functions
   // private class member variables often prefixed with m_
@@ -114,14 +114,14 @@ public:
 	// like static member variables, static member functions can be defined outside the class
 	static int getID();
 
-	void setArrLength (std::size_t length) { m_dummyArrPtr = new int[length] {}; }
+	void setArrLength(std::size_t length) { m_dummyArrPtr = new int[length] {}; }
 
 	// "this" is a const pointer that holds the address of the current implicit object
 	void getAge() const { std::cout << '\n' << this->m_age << '\n'; }
 
 	void setPet(bool pet)
 	{
-		this->m_pet = pet; // this->m_pet represents the member function
+		this->m_pet = pet; // this->m_pet represents the member variable
 	}
 
 	// return "this" allows function chaining
@@ -209,7 +209,7 @@ void classPractice()
 	Animal dog ( "Dog"s, true, 5 );		// direct initialization
 	Animal lion { "Lion"s, false, 0 };	// direct-list initialization
 	dog.born().birthday().birthday();	// dog is now 2
-	dog.getAge();  // C++ is really performing Animal::dog.getName(&dog), where &dog gets assigned to "this"
+	dog.getAge();  // C++ is really performing Animal::getAge(&dog), where &dog gets assigned to "this"
 	std::cout << "Is dog a mammal? " << dog.mammal << '\n';
 	std::cout << "Is lion a mammal? " << lion.mammal << '\n';
 	dog.setArrLength(10);
